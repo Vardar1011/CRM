@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keystone Life CRM</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Crect width=%2710%27 height=%2710%27 fill=%27%231f5c4d%27/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="A client relationship manager for life insurance agents. Track clients, policies, a sales pipeline from lead to issued, renewals and follow-up tasks. Looks like a calm dashboard with a sidebar, tables and a kanban board. Similar to a lightweight insurance agency CRM.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef1ee;--panel:#fff;--ink:#1c2a28;--mute:#5f6f6b;--line:#d6ddd8;--pine:#1f5c4d;--pine-ink:#fff;--amber:#b87a12;--red:#b4442f;--soft:#e3ebe6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121917;--panel:#1b2623;--ink:#e6eeea;--mute:#98aaa4;--line:#2d3b37;--pine:#4fb596;--pine-ink:#0f1a17;--amber:#e0a43a;--red:#e57a63;--soft:#24332f}}
+:root[data-theme="dark"]{--bg:#121917;--panel:#1b2623;--ink:#e6eeea;--mute:#98aaa4;--line:#2d3b37;--pine:#4fb596;--pine-ink:#0f1a17;--amber:#e0a43a;--red:#e57a63;--soft:#24332f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;display:flex;min-height:100vh}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0}
+h1{font-size:28px}h2{font-size:19px;margin-bottom:10px}
+aside{width:210px;background:var(--pine);color:var(--pine-ink);padding:22px 14px;position:sticky;top:0;height:100vh;flex:none}
+aside .logo{font-family:"Source Serif 4",Georgia,serif;font-size:20px;margin:0 8px 22px}
+aside a{display:block;color:inherit;text-decoration:none;padding:9px 12px;border-radius:8px;opacity:.82;cursor:pointer}
+aside a.on,aside a:hover{background:rgba(255,255,255,.16);opacity:1}
+main{flex:1;min-width:0;padding:26px 30px;max-width:1200px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.btn{background:var(--pine);color:var(--pine-ink);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.del{background:transparent;color:var(--red);border:1px solid var(--line)}
+.btn.sm{padding:3px 9px;font-size:13px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:600 27px "Source Serif 4",Georgia,serif}.kpi span{color:var(--mute);font-size:13px}
+.kpi.lead{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}.kpi.lead span{color:inherit;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:13px}tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--soft);font-size:12.5px}
+.tag.Active,.tag.Issued{background:var(--pine);color:var(--pine-ink)}.tag.Lapsed,.tag.Cancelled{background:var(--red);color:#fff}.tag.Pending{background:var(--amber);color:#fff}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.bar i{display:block;height:10px;border-radius:5px;background:var(--pine);min-width:4px}
+.bar em{width:96px;font-style:normal;color:var(--mute)}
+.li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}.li:last-child{border:0}
+.mute{color:var(--mute)}.warn{color:var(--red);font-weight:500}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(215px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--soft);border-radius:10px;padding:10px;min-height:200px}.col h3{font-size:15px;margin-bottom:8px}
+.deal{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}
+.deal .mv{display:flex;gap:6px;margin-top:8px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%}
+.search{max-width:280px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal{background:var(--panel);border-radius:12px;padding:20px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.modal label{display:block;margin:10px 0 3px;font-size:13px;color:var(--mute)}
+.acts{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+.chk{width:auto;margin-right:8px}
+@media(max-width:760px){body{display:block}aside{width:auto;height:auto;position:sticky;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px;top:env(safe-area-inset-top,0px)}aside .logo{display:none}aside a{white-space:nowrap}main{padding:16px}}
+</style>
+</head>
+<body>
+<aside id="nav"></aside>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(Number(n||0)).toLocaleString('en-US');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const daysTo=d=>Math.round((new Date(d)-new Date(iso(new Date())))/864e5);
+const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
+const STAGES=['Lead','Contacted','Quoted','Applied','Underwriting','Issued'];
+const TYPES=['Term life','Whole life','Universal life','Final expense','Annuity'];
+const STATUS=['Active','Pending','Lapsed','Cancelled'];
+const VIEWS=[['dashboard','Dashboard'],['clients','Clients'],['pipeline','Pipeline'],['policies','Policies'],['commissions','Commissions'],['tasks','Tasks']];
+let db,view='dashboard',cid=null,q='',pf='All';
+
+function seed(){
+ const c=[['Maria Alvarez','maria@example.com','519-555-0141','1984-03-12','No','Daniel Alvarez (spouse)','Wants coverage before mortgage renewal.'],
+ ['James Okafor','james.o@example.com','519-555-0178','1976-09-30','Yes','Ada Okafor (spouse)','Smoker rate. Revisit after 12 months nicotine-free.'],
+ ['Priya Nair','priya.nair@example.com','226-555-0112','1991-06-02','No','Estate','Young family, referred by Maria.'],
+ ['Tom Becker','tbecker@example.com','226-555-0190','1958-11-21','No','Sara Becker (daughter)','Final expense interest.'],
+ ['Linda Chow','linda.chow@example.com','519-555-0166','1969-01-17','No','Chow Family Trust','Business owner, key person cover.']].map(a=>({id:uid(),name:a[0],email:a[1],phone:a[2],dob:a[3],smoker:a[4],beneficiary:a[5],notes:a[6]}));
+ const P=(i,t,ca,f,p,s,r)=>({id:uid(),clientId:c[i].id,type:t,carrier:ca,face:f,premium:p,status:s,renewal:addDays(r)});
+ return{clients:c,
+ policies:[P(0,'Term life','Northfield Mutual',750000,684,'Active',24),P(1,'Whole life','Harbor Life',250000,3120,'Active',63),P(2,'Term life','Northfield Mutual',1000000,540,'Active',210),P(3,'Final expense','Beacon Assurance',25000,1260,'Pending',90),P(4,'Universal life','Harbor Life',2000000,9800,'Active',12)],
+ deals:[{id:uid(),name:'Priya Nair – added spouse cover',type:'Term life',face:750000,stage:'Quoted',next:addDays(2)},{id:uid(),name:'Tom Becker – final expense',type:'Final expense',face:25000,stage:'Underwriting',next:addDays(6)},{id:uid(),name:'Dev Patel – new lead',type:'Term life',face:500000,stage:'Lead',next:addDays(1)},{id:uid(),name:'Linda Chow – key person',type:'Universal life',face:1500000,stage:'Applied',next:addDays(4)},{id:uid(),name:'Maria Alvarez – critical add-on',type:'Whole life',face:100000,stage:'Contacted',next:addDays(3)}],
+ tasks:[{id:uid(),text:'Send Priya the 20-year term quote',due:addDays(1),done:false,clientId:c[2].id},{id:uid(),text:'Chase medical exam for Tom',due:addDays(-1),done:false,clientId:c[3].id},{id:uid(),text:'Annual review call',due:addDays(9),done:false,clientId:c[4].id},{id:uid(),text:'Mail renewal letter',due:addDays(5),done:true,clientId:c[0].id}]};
+}
+function load(){try{const s=localStorage.getItem('keystone-crm');if(s)return JSON.parse(s)}catch(e){}return seed()}
+function save(){try{localStorage.setItem('keystone-crm',JSON.stringify(db));return true}catch(e){return false}}
+db=load();
+db.carriers=db.carriers||[{id:uid(),name:'Northfield Mutual',rate:85,adv:9,lag:7,ren:5},{id:uid(),name:'Harbor Life',rate:95,adv:9,lag:7,ren:4},{id:uid(),name:'Beacon Assurance',rate:70,adv:9,lag:14,ren:3}];
+db.docs=db.docs||[];db.msgs=db.msgs||[];
+db.clients.forEach(c=>{c.phone=String(c.phone).replace(/^519-/,'312-').replace(/^226-/,'469-')});
+db.policies.forEach((p,i)=>{if(!p.issueDate)p.issueDate=addDays(-[40,200,120,15,300][i%5]);if(!db.carriers.some(c=>c.name===p.carrier))db.carriers.push({id:uid(),name:p.carrier,rate:80,adv:9,lag:7,ren:4})});
+
+const cname=id=>(db.clients.find(c=>c.id===id)||{name:'—'}).name;
+const clientOpts=()=>db.clients.map(c=>[c.id,c.name]);
+const FORMS={
+ clients:{t:'client',f:()=>[['name','Full name'],['email','Email','email'],['phone','Phone'],['dob','Date of birth','date'],['smoker','Tobacco use','select',['No','Yes']],['textOk','OK to text them?','select',['No','Yes']],['beneficiary','Beneficiary'],['notes','Notes','textarea']]},
+ policies:{t:'policy',f:()=>[['clientId','Client','select',clientOpts()],['type','Product','select',TYPES],['carrier','Carrier','select',db.carriers.map(c=>c.name)],['issueDate','Issue date','date'],['face','Face amount ($)','number'],['premium','Annual premium ($)','number'],['status','Status','select',STATUS],['renewal','Renewal date','date']]},
+ deals:{t:'opportunity',f:()=>[['name','Opportunity'],['type','Product','select',TYPES],['face','Target face amount ($)','number'],['stage','Stage','select',STAGES],['next','Next step due','date']]},
+ carriers:{t:'carrier',f:()=>[['name','Carrier name'],['rate','First-year commission (%)','number'],['adv','Advance (months of commission)','number'],['lag','Days after issue until advance is paid','number'],['ren','Renewal commission, years 2+ (%)','number']]},
+ tasks:{t:'task',f:()=>[['text','Task'],['due','Due date','date'],['clientId','Client','select',[['','None'],...clientOpts()]]]}
+};
+
+function form(coll,id,defaults){
+ const F=FORMS[coll],rec=id?db[coll].find(x=>x.id===id):Object.assign({},defaults);
+ const fields=F.f().map(([k,l,ty,o])=>{
+  const v=esc(rec[k]);let el;
+  if(ty==='select')el=`<select name="${k}">${o.map(x=>{const[val,lab]=Array.isArray(x)?x:[x,x];return`<option value="${esc(val)}"${val==rec[k]?' selected':''}>${esc(lab)}</option>`}).join('')}</select>`;
+  else if(ty==='textarea')el=`<textarea name="${k}" rows="3">${v}</textarea>`;
+  else el=`<input name="${k}" type="${ty||'text'}" value="${v}">`;
+  return`<label>${l}</label>${el}`}).join('');
+ const ov=document.createElement('div');ov.className='ov';
+ ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h2>${id?'Edit':'Add'} ${F.t}</h2>${fields}<div class="acts"><button class="btn ghost" data-a="close">Cancel</button><button class="btn" data-a="save">Save ${F.t}</button></div></div>`;
+ ov._save=()=>{
+  const out=id?rec:Object.assign({id:uid()},defaults||{});
+  ov.querySelectorAll('[name]').forEach(e=>{out[e.name]=e.type==='number'?Number(e.value||0):e.value});
+  if(coll==='tasks'&&!id)out.done=false;
+  if(!id)db[coll].push(out);
+  save();ov.remove();render()};
+ document.body.appendChild(ov);const f=ov.querySelector('input,select');if(f)f.focus();
+}
+
+const A={
+ close:()=>document.querySelector('.ov')?.remove(),
+ save:()=>document.querySelector('.ov')._save(),
+ nav:d=>{view=d.v;cid=null;q='';location.hash=d.v;render()},
+ add:d=>form(d.c,null,Object.assign({},({policies:{issueDate:iso(new Date()),status:'Active'},carriers:{rate:85,adv:9,lag:7,ren:5}})[d.c],d.cid?{clientId:d.cid}:{})),
+ edit:d=>form(d.c,d.id),
+ del:d=>{if(!document.querySelector('.ov')){const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="modal"><h2>Delete this record?</h2><p class="mute">This can’t be undone.</p><div class="acts"><button class="btn ghost" data-a="close">Keep it</button><button class="btn del" data-a="delgo" data-c="${d.c}" data-id="${d.id}">Delete</button></div></div>`;document.body.appendChild(ov)}},
+ delgo:d=>{db[d.c]=db[d.c].filter(x=>x.id!==d.id);if(d.c==='clients'){db.policies=db.policies.filter(p=>p.clientId!==d.id);db.tasks=db.tasks.filter(t=>t.clientId!==d.id);cid=null}save();A.close();render()},
+ open:d=>{cid=d.id;render()},
+ back:()=>{cid=null;render()},
+ csv:d=>exp(d.w),
+ msg:d=>textForm(d.id,d.pid,d.k),
+ copynum:async()=>{const n=db.clients.find(x=>x.id===msgC).phone;try{await navigator.clipboard.writeText(n);$('#cpn').textContent='Number copied'}catch(e){$('#cpn').textContent='Copy was blocked. Select the number above instead.'}},
+ copymsg:async()=>{const t=$('#mt').value;try{await navigator.clipboard.writeText(t)}catch(e){$('#mt').select();document.execCommand('copy')}$('#cpn').textContent='Copied'},
+ logmsg:()=>{db.msgs.push({id:uid(),clientId:msgC,text:$('#mt').value,date:iso(new Date())});save();A.close();render()},
+ getdoc:async d=>{const x=db.docs.find(y=>y.id===d.id);try{const dl=await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:x.name,data:toBlob(x.data)})}catch(e){note('Downloading isn’t available in this view.')}},
+ move:d=>{const x=db.deals.find(y=>y.id===d.id);x.stage=STAGES[Math.max(0,Math.min(5,STAGES.indexOf(x.stage)+Number(d.dir)))];save();render()},
+ tick:d=>{const t=db.tasks.find(y=>y.id===d.id);t.done=!t.done;save();render()}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t){A[t.dataset.a](t.dataset)}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}else if(e.target.id==='pf'){pf=e.target.value;render()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h)&&h!==view){view=h;cid=null;render()}});
+
+const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
+const polBy=id=>db.policies.filter(p=>p.clientId===id);
+let msgC=null;
+document.addEventListener('click',e=>{if(e.target.closest('#smsl')){const t=$('#mt').value;try{navigator.clipboard.writeText(t)}catch(x){}$('#cpn').textContent='Text copied. If Messages didn\u2019t open, paste it into a new message.';setTimeout(()=>A.logmsg(),6000)}});
+function textsCard(){const recent=id=>db.msgs.some(m=>m.clientId===id&&daysTo(m.date)>-14),o=[];db.policies.forEach(p=>{const c=db.clients.find(x=>x.id===p.clientId);if(!c||recent(c.id))return;if(p.status==='Active'&&p.renewal&&daysTo(p.renewal)>=0&&daysTo(p.renewal)<=30)o.push({c,p,k:'renewal',why:'Renews in '+daysTo(p.renewal)+' days'});else if(p.status==='Pending')o.push({c,p,k:'pending',why:'Application pending'})});return`<div class="card"><h2>Texts to send</h2>${o.length?o.map(x=>`<div class="li"><span>${esc(x.c.name)}<div class="mute" style="font-size:13px">${esc(x.why)} · ${esc(x.p.type)}${x.c.textOk==='Yes'?'':' · no consent recorded'}</div></span><button class="btn sm" data-a="msg" data-id="${x.c.id}" data-pid="${x.p.id}" data-k="${x.k}">Text</button></div>`).join(''):'<p class="mute">No texts due. Clients you texted in the last 14 days are skipped.</p>'}</div>`}
+
+const TPL={renewal:(f,p,a)=>`Hi ${f}, it’s ${a}. Your ${p.type.toLowerCase()} policy with ${p.carrier} renews on ${fmt(p.renewal)}. The annual premium is ${money(p.premium)}. Reply or call me with any questions.`,
+ issued:(f,p,a)=>`Hi ${f}, it’s ${a}. Good news: your ${p.type.toLowerCase()} policy with ${p.carrier} is now in force with ${money(p.face)} of coverage. I’ll keep everything on file for you.`,
+ pending:(f,p,a)=>`Hi ${f}, it’s ${a} with a quick update. Your ${p.type.toLowerCase()} application with ${p.carrier} is still in underwriting. I’ll text you as soon as I hear back.`,
+ review:(f,p,a)=>`Hi ${f}, it’s ${a}. It’s been a while since we reviewed your coverage. Do you have 15 minutes this week for a quick check-in?`,
+ custom:(f,p,a)=>`Hi ${f}, it’s ${a}. `};
+const TPLN={renewal:'Renewal reminder',issued:'Policy in force',pending:'Application update',review:'Coverage check-in',custom:'Blank message'};
+function syncMsg(){const c=db.clients.find(x=>x.id===msgC),t=$('#mt').value;$('#cnt').textContent=t.length+' characters'+(t.length>160?' (may send as several texts)':'');$('#smsl').href='sms:'+String(c.phone).replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(t)}
+function fillMsg(){const c=db.clients.find(x=>x.id===msgC),p=db.policies.find(x=>x.id===$('#mp').value)||{type:'life insurance',carrier:'your carrier',face:0,premium:0,renewal:''};$('#mt').value=TPL[$('#tpl').value](c.name.split(' ')[0],p,db.agent||'your agent');syncMsg()}
+function textForm(id,pid,k){msgC=id;const c=db.clients.find(x=>x.id===id),ps=polBy(id),o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h2>Text ${esc(c.name)}</h2><p class="mute" style="margin:0 0 8px">${esc(c.phone)} <button class="btn ghost sm" data-a="copynum">Copy number</button></p>${c.textOk==='Yes'?'':'<p class="warn">No text consent is recorded for this client. Get their OK before texting, then edit the client to record it.</p>'}<label>Policy</label><select id="mp">${ps.map(p=>`<option value="${p.id}">${esc(p.type)} · ${esc(p.carrier)}</option>`).join('')||'<option value="">No policy yet</option>'}</select><label>Message type</label><select id="tpl">${Object.keys(TPLN).map(k=>`<option value="${k}">${TPLN[k]}</option>`).join('')}</select><label>Your name (used in the message)</label><input id="agent" value="${esc(db.agent||'')}"><label>Message</label><textarea id="mt" rows="6"></textarea><div class="mute" style="font-size:13px"><span id="cnt"></span> <span id="cpn"></span></div><div class="acts" style="flex-wrap:wrap"><button class="btn ghost" data-a="close">Close</button><button class="btn ghost" data-a="copymsg">Copy text</button><a class="btn" id="smsl" style="text-decoration:none" href="#">Open in Messages</a><button class="btn" data-a="logmsg">Log as sent</button></div></div>`;document.body.appendChild(o);if(pid)$('#mp').value=pid;if(k)$('#tpl').value=k;fillMsg()}
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='agent'){db.agent=e.target.value;save()}if(i==='mp'||i==='tpl'||i==='agent')fillMsg();else if(i==='mt')syncMsg()});
+const plusD=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
+const addM=(d,m)=>{const x=new Date(d+'T00:00');x.setMonth(x.getMonth()+m);return iso(x)};
+const carr=n=>db.carriers.find(c=>c.name===n)||{rate:0,adv:9,lag:7,ren:0};
+function comm(p){const c=carr(p.carrier),fy=p.premium*c.rate/100,mo=fy/12,el=p.issueDate?Math.max(0,Math.floor((Date.now()-new Date(p.issueDate+'T00:00'))/2629800000)):0,left=mo*Math.max(0,c.adv-el);return{c,fy,mo,adv:mo*c.adv,risk:p.status==='Active'?left:0,owed:(p.status==='Lapsed'||p.status==='Cancelled')?left:0}}
+function events(p){if(!p.issueDate||p.status!=='Active')return[];const k=comm(p),c=k.c,o=[{d:plusD(p.issueDate,c.lag),amt:k.adv,label:'Advance ('+c.adv+' mo)'}];for(let m=c.adv+1;m<=12;m++)o.push({d:addM(p.issueDate,m-1),amt:k.mo,label:'Month '+m});for(let j=0;j<24;j++)o.push({d:addM(p.issueDate,12+j),amt:p.premium*c.ren/100/12,label:'Renewal'});return o}
+function allEvents(){const o=[];db.policies.forEach(p=>events(p).forEach(e=>o.push(Object.assign(e,{carrier:p.carrier,client:cname(p.clientId)}))));return o.sort((a,b)=>a.d<b.d?-1:1)}
+function note(t,x=''){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="modal"><p>${esc(t)}</p>${x}<div class="acts"><button class="btn" data-a="close">OK</button></div></div>`;document.body.appendChild(o)}
+function toBlob(u){const[h,b]=u.split(','),s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:h.slice(5,h.indexOf(';'))})}
+const csv=r=>r.map(x=>x.map(v=>{let s=String(v==null?'':v);if(/^[=+\-@]/.test(s)&&isNaN(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'}).join(',')).join('\n');
+async function exp(w){let r;if(w==='clients')r=[['Name','Email','Phone','DOB','Tobacco','Beneficiary','Notes'],...db.clients.map(c=>[c.name,c.email,c.phone,c.dob,c.smoker,c.beneficiary,c.notes])];else if(w==='policies')r=[['Client','Carrier','Product','Face USD','Annual premium USD','Status','Issued','Renewal','First-year commission USD','Advance USD','Unearned advance at risk USD'],...db.policies.map(p=>{const k=comm(p);return[cname(p.clientId),p.carrier,p.type,p.face,p.premium,p.status,p.issueDate,p.renewal,k.fy.toFixed(2),k.adv.toFixed(2),(k.risk+k.owed).toFixed(2)]})];else r=[['Date','Carrier','Client','Type','Amount USD'],...allEvents().map(e=>[e.d,e.carrier,e.client,e.label,e.amt.toFixed(2)])];const text=csv(r);try{const dl=await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:w+'.csv',data:text})}catch(e){if(e&&e.code==='declined')return;note('Downloads aren’t available here. Copy the CSV below.',`<textarea rows="8" readonly>${esc(text)}</textarea>`)}}
+function grouped(rows){const names=[...new Set([...db.carriers.map(c=>c.name),...rows.map(p=>p.carrier)])];return names.map(n=>{const r=rows.filter(p=>p.carrier===n);return r.length?`<div class="card" style="margin-bottom:16px"><h2>${esc(n)} <span class="mute" style="font-size:14px">${r.length} policies · ${money(sum(r,p=>p.premium))}/yr</span></h2>${policyTable(r)}</div>`:''}).join('')||'<div class="card"><p class="mute">No policies match this filter.</p></div>'}
+function carrierCard(c,ev){const ps=db.policies.filter(p=>p.carrier===c.name),t0=iso(new Date()),nx=ev.find(e=>e.carrier===c.name&&e.d>=t0),ks=ps.map(comm);return`<div class="card" style="margin-bottom:16px"><div class="top" style="margin:0 0 8px"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="mute" style="font-size:13px">${c.rate}% first year · ${c.adv}-month advance paid ${c.lag} days after issue · ${c.ren}% renewals</div></div><div><button class="btn ghost sm" data-a="edit" data-c="carriers" data-id="${c.id}">Edit terms</button> <button class="btn del sm" data-a="del" data-c="carriers" data-id="${c.id}">Delete</button></div></div>${ps.length?`<div class="tw"><table><tr><th>Client</th><th>Issued</th><th>Premium/yr</th><th>1st-year commission</th><th>Advance</th><th>Advance paid</th><th>At risk</th><th>Status</th></tr>${ps.map((p,i)=>`<tr><td>${esc(cname(p.clientId))}</td><td>${fmt(p.issueDate)}</td><td>${money(p.premium)}</td><td>${money(ks[i].fy)}</td><td>${money(ks[i].adv)}</td><td>${p.status==='Pending'?'Not yet':fmt(plusD(p.issueDate,c.lag))}</td><td class="${ks[i].risk+ks[i].owed?'warn':''}">${money(ks[i].risk+ks[i].owed)}</td><td><span class="tag ${p.status}">${p.status}</span></td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td><b>${money(sum(ps,p=>p.premium))}</b></td><td><b>${money(sum(ks,k=>k.fy))}</b></td><td><b>${money(sum(ks,k=>k.adv))}</b></td><td></td><td><b>${money(sum(ks,k=>k.risk+k.owed))}</b></td><td></td></tr></table></div>`:'<p class="mute">No policies with this carrier yet.</p>'}${nx?`<p class="mute" style="margin:8px 0 0">Next payment: ${fmt(nx.d)} · ${money(nx.amt)} (${esc(nx.label)})</p>`:''}</div>`}
+document.addEventListener('change',e=>{if(e.target.id!=='doc')return;const f=e.target.files[0];if(!f)return;if(f.size>600000){note('Files are limited to 600 KB each in this version.');return}const r=new FileReader();r.onload=()=>{db.docs.push({id:uid(),clientId:cid,name:f.name,size:f.size,data:r.result});if(!save()){db.docs.pop();note('Browser storage is full. Delete a document and try again.')}else render()};r.readAsDataURL(f)});
+const policyTable=(rows,showClient=true)=>rows.length?`<div class="tw"><table><tr>${showClient?'<th>Client</th>':''}<th>Product</th><th>Carrier</th><th>Face</th><th>Premium/yr</th><th>Status</th><th>Renews</th><th></th></tr>${rows.map(p=>`<tr>${showClient?`<td>${esc(cname(p.clientId))}</td>`:''}<td>${esc(p.type)}</td><td>${esc(p.carrier)}</td><td>${money(p.face)}</td><td>${money(p.premium)}</td><td><span class="tag ${p.status}">${p.status}</span></td><td>${fmt(p.renewal)}</td><td><button class="btn ghost sm" data-a="edit" data-c="policies" data-id="${p.id}">Edit</button> <button class="btn del sm" data-a="del" data-c="policies" data-id="${p.id}">Delete</button></td></tr>`).join('')}</table></div>`:'<p class="mute">No policies yet. Add the first one.</p>';
+const taskRow=t=>{const d=daysTo(t.due);return`<div class="li"><label><input class="chk" type="checkbox" ${t.done?'checked':''} data-a="tick" data-id="${t.id}">${t.done?`<s class="mute">${esc(t.text)}</s>`:esc(t.text)}<div class="mute" style="margin-left:26px;font-size:13px">${esc(cname(t.clientId))}</div></label><span class="${!t.done&&d<0?'warn':'mute'}">${t.due?(!t.done&&d<0?Math.abs(d)+' days overdue':fmt(t.due)):'No date'}</span></div>`};
+
+const V={
+ dashboard(){
+  const act=db.policies.filter(p=>p.status==='Active'),open=db.deals.filter(d=>d.stage!=='Issued');
+  const ren=act.filter(p=>daysTo(p.renewal)<=90).sort((a,b)=>a.renewal<b.renewal?-1:1);
+  const tk=db.tasks.filter(t=>!t.done).sort((a,b)=>a.due<b.due?-1:1).slice(0,5);
+  const mx=Math.max(1,...STAGES.map(s=>db.deals.filter(d=>d.stage===s).length));
+  return`<div class="top"><h1>Today at a glance</h1><button class="btn" data-a="add" data-c="clients">Add client</button></div>
+  <div class="kpis"><div class="kpi lead"><b>${money(sum(act,p=>p.premium))}</b><span>Annual premium in force</span></div><div class="kpi"><b>${db.clients.length}</b><span>Clients</span></div><div class="kpi"><b>${money(sum(act,p=>p.face))}</b><span>Coverage in force</span></div><div class="kpi"><b>${money(sum(open,d=>d.face))}</b><span>Open pipeline (${open.length} deals)</span></div><div class="kpi"><b>${money(sum(allEvents().filter(e=>e.d>=iso(new Date())&&daysTo(e.d)<=30),e=>e.amt))}</b><span>Commissions due in 30 days</span></div></div>
+  <div class="grid"><div class="card"><h2>Renewals in the next 90 days</h2>${ren.length?ren.map(p=>`<div class="li"><span>${esc(cname(p.clientId))}<div class="mute" style="font-size:13px">${esc(p.type)} · ${money(p.premium)}/yr</div></span><span><span class="${daysTo(p.renewal)<=14?'warn':'mute'}">${daysTo(p.renewal)} days</span> <button class="btn ghost sm" data-a="msg" data-id="${p.clientId}" data-pid="${p.id}">Text</button></span></div>`).join(''):'<p class="mute">Nothing renewing soon.</p>'}</div>
+  <div class="card"><h2>Next tasks</h2>${tk.length?tk.map(taskRow).join(''):'<p class="mute">All caught up.</p>'}</div>
+  ${textsCard()}<div class="card"><h2>Pipeline by stage</h2>${STAGES.map(s=>{const n=db.deals.filter(d=>d.stage===s).length;return`<div class="bar"><em>${s}</em><i style="width:${n/mx*60}%"></i>${n}</div>`}).join('')}</div></div>`},
+ clients(){
+  if(cid){const c=db.clients.find(x=>x.id===cid);if(c)return clientPage(c)}
+  const rows=db.clients.filter(c=>(c.name+c.email+c.phone).toLowerCase().includes(q.toLowerCase()));
+  return`<div class="top"><h1>Clients</h1><div style="display:flex;gap:8px"><input id="q" class="search" placeholder="Search name, email, phone" value="${esc(q)}" aria-label="Search clients"><button class="btn ghost" data-a="csv" data-w="clients">Export CSV</button><button class="btn" data-a="add" data-c="clients">Add client</button></div></div>
+  <div class="card tw"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Policies</th><th>Coverage</th></tr>${rows.map(c=>{const p=polBy(c.id).filter(x=>x.status==='Active');return`<tr class="row" data-a="open" data-id="${c.id}"><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td>${p.length}</td><td>${money(sum(p,x=>x.face))}</td></tr>`}).join('')||'<tr><td colspan="5" class="mute">No clients match. Try a different search or add a client.</td></tr>'}</table></div>`},
+ pipeline(){
+  return`<div class="top"><h1>Pipeline</h1><button class="btn" data-a="add" data-c="deals">Add opportunity</button></div><div class="kan">${STAGES.map((s,i)=>{const ds=db.deals.filter(d=>d.stage===s);return`<div class="col"><h3>${s} <span class="mute">${ds.length} · ${money(sum(ds,d=>d.face))}</span></h3>${ds.map(d=>`<div class="deal"><b>${esc(d.name)}</b><div class="mute">${esc(d.type)} · ${money(d.face)}</div><div class="${d.next&&daysTo(d.next)<0?'warn':'mute'}">Next: ${fmt(d.next)}</div><div class="mv">${i>0?`<button class="btn ghost sm" data-a="move" data-dir="-1" data-id="${d.id}" aria-label="Move back">‹</button>`:''}${i<5?`<button class="btn ghost sm" data-a="move" data-dir="1" data-id="${d.id}" aria-label="Move forward">›</button>`:''}<button class="btn ghost sm" data-a="edit" data-c="deals" data-id="${d.id}">Edit</button><button class="btn del sm" data-a="del" data-c="deals" data-id="${d.id}">Delete</button></div></div>`).join('')}</div>`}).join('')}</div>`},
+ policies(){
+  const rows=db.policies.filter(p=>pf==='All'||p.status===pf);
+  return`<div class="top"><h1>Policies</h1><div style="display:flex;gap:8px"><select id="pf" class="search" aria-label="Filter by status" style="width:auto">${['All',...STATUS].map(s=>`<option${s===pf?' selected':''}>${s}</option>`).join('')}</select><button class="btn ghost" data-a="csv" data-w="policies">Export CSV</button><button class="btn" data-a="add" data-c="policies">Add policy</button></div></div>${grouped(rows)}`},
+ commissions(){
+  const ev=allEvents(),t0=iso(new Date()),up=ev.filter(e=>e.d>=t0&&daysTo(e.d)<=180),ks=db.policies.map(comm);
+  return`<div class="top"><h1>Commissions</h1><div style="display:flex;gap:8px"><button class="btn ghost" data-a="csv" data-w="schedule">Export schedule CSV</button><button class="btn" data-a="add" data-c="carriers">Add carrier</button></div></div>
+  <div class="kpis"><div class="kpi lead"><b>${money(sum(ev.filter(e=>e.d<=t0&&e.label[0]==='A'),e=>e.amt))}</b><span>Advances paid to you (USD)</span></div><div class="kpi"><b>${money(sum(up.filter(e=>daysTo(e.d)<=30),e=>e.amt))}</b><span>Expected in the next 30 days</span></div><div class="kpi"><b>${money(sum(ks,k=>k.risk))}</b><span>Unearned advance at risk</span></div><div class="kpi"><b>${money(sum(ks,k=>k.owed))}</b><span>Chargebacks owed</span></div></div>
+  <p class="mute" style="max-width:70ch">A carrier advances several months of first-year commission when a policy is issued. You earn that back as the client pays premiums, so a policy that lapses early can trigger a chargeback for the unearned part.</p>
+  ${db.carriers.map(c=>carrierCard(c,ev)).join('')}
+  <div class="card"><h2>Payment schedule for the next 180 days · ${money(sum(up,e=>e.amt))}</h2>${up.length?`<div class="tw"><table><tr><th>Pay date</th><th>Carrier</th><th>Client</th><th>Payment</th><th>Amount</th></tr>${up.slice(0,60).map(e=>`<tr><td>${fmt(e.d)}</td><td>${esc(e.carrier)}</td><td>${esc(e.client)}</td><td>${esc(e.label)}</td><td>${money(e.amt)}</td></tr>`).join('')}</table></div>`:'<p class="mute">No payments scheduled. Add an active policy with an issue date.</p>'}</div>`},
+ tasks(){
+  const s=[...db.tasks].sort((a,b)=>(a.done-b.done)||(a.due<b.due?-1:1));
+  return`<div class="top"><h1>Tasks</h1><button class="btn" data-a="add" data-c="tasks">Add task</button></div><div class="card">${s.map(t=>taskRow(t)+`<div style="text-align:right;margin-top:-4px"><button class="btn ghost sm" data-a="edit" data-c="tasks" data-id="${t.id}">Edit</button> <button class="btn del sm" data-a="del" data-c="tasks" data-id="${t.id}">Delete</button></div>`).join('')||'<p class="mute">No tasks yet. Add a follow-up.</p>'}</div>`}
+};
+function clientPage(c){
+ const ps=polBy(c.id),age=c.dob?Math.floor((Date.now()-new Date(c.dob))/315576e5):'—';
+ return`<div class="top"><div><button class="btn ghost sm" data-a="back">Back to clients</button><h1 style="margin-top:8px">${esc(c.name)}</h1></div><div style="display:flex;gap:8px"><button class="btn" data-a="msg" data-id="${c.id}">Send text</button><button class="btn ghost" data-a="edit" data-c="clients" data-id="${c.id}">Edit</button><button class="btn del" data-a="del" data-c="clients" data-id="${c.id}">Delete</button></div></div>
+ <div class="grid" style="margin-bottom:16px"><div class="card"><h2>Profile</h2><div class="li"><span class="mute">Email</span>${esc(c.email)}</div><div class="li"><span class="mute">Phone</span>${esc(c.phone)}</div><div class="li"><span class="mute">Age</span>${age}</div><div class="li"><span class="mute">Tobacco</span>${esc(c.smoker)}</div><div class="li"><span class="mute">Beneficiary</span>${esc(c.beneficiary)||'—'}</div></div>
+ <div class="card"><h2>Notes</h2><p style="white-space:pre-wrap;margin:0">${esc(c.notes)||'<span class="mute">No notes yet.</span>'}</p></div></div>
+ <div class="card" style="margin-bottom:16px"><div class="top" style="margin:0 0 8px"><h2 style="margin:0">Policies · ${money(sum(ps.filter(p=>p.status==='Active'),p=>p.face))} in force</h2><button class="btn sm" data-a="add" data-c="policies" data-cid="${c.id}">Add policy</button></div>${policyTable(ps,false)}</div>
+ <div class="card"><div class="top" style="margin:0 0 8px"><h2 style="margin:0">Follow-ups</h2><button class="btn sm" data-a="add" data-c="tasks" data-cid="${c.id}">Add task</button></div>${db.tasks.filter(t=>t.clientId===c.id).map(taskRow).join('')||'<p class="mute">No tasks for this client.</p>'}</div>
+ <div class="card" style="margin-top:16px"><h2>Documents</h2>${db.docs.filter(d=>d.clientId===c.id).map(d=>`<div class="li"><span>${esc(d.name)} <span class="mute">${Math.ceil(d.size/1024)} KB</span></span><span><button class="btn ghost sm" data-a="getdoc" data-id="${d.id}">Download</button> <button class="btn del sm" data-a="del" data-c="docs" data-id="${d.id}">Delete</button></span></div>`).join('')||'<p class="mute">No documents yet. Upload applications, exam results or signed forms (600 KB max each).</p>'}<input id="doc" type="file" aria-label="Upload document" style="margin-top:10px"></div>
+ <div class="card" style="margin-top:16px"><h2>Text messages</h2>${db.msgs.filter(m=>m.clientId===c.id).reverse().map(m=>`<div class="li"><span><span class="mute">${fmt(m.date)}</span><div style="white-space:normal;max-width:60ch">${esc(m.text)}</div></span><button class="btn del sm" data-a="del" data-c="msgs" data-id="${m.id}">Delete</button></div>`).join('')||'<p class="mute">No texts logged yet. Use Send text, then Log as sent.</p>'}</div>`}
+function render(){
+ $('#nav').innerHTML='<div class="logo">Keystone Life</div>'+VIEWS.map(v=>`<a data-a="nav" data-v="${v[0]}" class="${v[0]===view?'on':''}" tabindex="0">${v[1]}</a>`).join('');
+ $('#app').innerHTML=V[view]();
+}
+{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))view=h}
+render();
+</script>
+</body>
+</html>
